@@ -22,7 +22,7 @@
 # ============================================
 # STAGE 1: Builder
 # ============================================
-FROM python:3.11-slim-bookworm@sha256:f06d01d4ba3f8ad5af45a3ec87df19c1d317d8e8961edc0fabda61811af6f7cf AS builder
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS builder
 
 # uv from its release image (digest pinned), the same version that produced
 # uv.lock and that CI runs.
@@ -52,7 +52,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # ============================================
 # STAGE 2: Runtime
 # ============================================
-FROM python:3.11-slim-bookworm@sha256:f06d01d4ba3f8ad5af45a3ec87df19c1d317d8e8961edc0fabda61811af6f7cf AS runtime
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS runtime
 
 LABEL org.opencontainers.image.source="https://github.com/Pkanna10/autonomous-ai-platform" \
       org.opencontainers.image.description="Python 3.11 LangGraph engine for the autonomous AI platform" \
